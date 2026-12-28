@@ -1,0 +1,321 @@
+\documentclass[a4paper]{beamer}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric}
+
+%\usepackage{color}
+\definecolor{darkgreen}{RGB}{0 100 0}
+
+\definecolor{lightgray}{RGB}{240 240 240}
+\newcommand{\code}[1]{\colorbox{lightgray}{\lstinline~#1~}}
+
+\definecolor{light-blue}{RGB}{210,210,255}
+\definecolor{light-red}{RGB}{255,210,210}
+\definecolor{light-yellow}{RGB}{255, 255, 150}
+\definecolor{light-grey}{RGB}{220, 220, 220}
+
+\lstset{language=Java, tabsize=4, literate={ç}{{\c{c}}}1 {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {î}{{\^i}}1 {É}{{\'E}}1 {ô}{{\^o}}1, stringstyle=\color{red}, keywordstyle=\color{blue}, identifierstyle=\color{black}, escapeinside={♠}{♣}}
+
+\usetheme{Darmstadt}
+\definecolor{clearblueifnti}{RGB}{24,116,220}
+\setbeamercolor{title}{use=structure,bg=clearblueifnti,fg=white}
+
+
+
+\makeatletter
+\setbeamertemplate{title page}{
+  \vbox{}
+  \vfill
+  \begingroup
+    \centering\hspace{2cm}
+    \begin{minipage}{.7\textwidth}
+    \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+      \usebeamerfont{title}\inserttitle\par%
+      \ifx\insertsubtitle\@empty%
+      \else%
+        \vskip0.25em%
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+      \fi%     
+    \end{beamercolorbox}%
+    \end{minipage}
+
+    \vskip2.8em\par
+    \begin{minipage}{\textwidth}
+    \begin{beamercolorbox}[sep=8pt,center]{author}
+      \usebeamerfont{author}\insertauthor
+    \end{beamercolorbox}
+    \end{minipage}
+
+    \begin{minipage}{\textwidth}
+    \begin{beamercolorbox}[sep=8pt,center]{institute}
+      \usebeamerfont{institute}\insertinstitute
+    \end{beamercolorbox}
+    \end{minipage}
+
+    \begin{minipage}{\textwidth}
+    \begin{beamercolorbox}[sep=8pt,center]{date}
+      \usebeamerfont{date}\insertdate
+    \end{beamercolorbox}
+    \end{minipage}
+    \vskip0.5em
+    {\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+  \endgroup
+  \vfill
+}
+\makeatother
+
+\title{\textbf{MISE EN PLACE D’UN SYSTÈME DE GESTION DE CONTENU}}
+\subtitle[DAP]{Stage de fin d'études  Informatique des Organisations}
+\institute{IFNTI Sokodé}
+\author{ Réalisé par : \textbf{TAKPAA Wella Gilbert \& TOURE Chabane}}
+\date{2026}
+
+\date{}
+
+\setbeamertemplate{footline}
+{
+  \hbox{
+  \begin{beamercolorbox}[wd=.6\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}
+  \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}
+    \usebeamerfont{date in head/foot}  \insertshortinstitute{}  \insertdate
+  \end{beamercolorbox}
+  \begin{beamercolorbox}[wd=.1\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}
+    \usebeamerfont{title in head/foot}\insertframenumber{} / \inserttotalframenumber
+  \end{beamercolorbox}}
+}
+
+\usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{CharteGraphiquePresentationCorps_etroit}}
+
+\begin{document}
+
+% Page de garde
+{
+\setbeamertemplate{headline}{\vskip\headheight}
+\setbeamertemplate{footline}{}
+\usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{CharteGraphiquePresentationPageDeGarde}}
+\begin{frame}[plain]
+	\vspace{1cm}
+	\titlepage
+\end{frame}
+}
+
+% Table des matières
+\begin{frame}{\textbf{PLAN}}
+	\tableofcontents
+\end{frame}
+
+% Transition automatique entre les sections
+\AtBeginSection[]{
+  \begin{frame}
+  \vfill
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+    \usebeamerfont{title}\insertsection\par
+  \end{beamercolorbox}
+  \vfill
+  \end{frame}
+}
+
+% --- CONTENU ---
+
+\section{Présentation de l'entreprise}
+
+\begin{frame}{\textbf{Next Generation Services (NGS)}}
+  \begin{columns}
+    \begin{column}{0.4\textwidth}
+      \centering
+      \includegraphics[width=0.9\linewidth]{./img/ngs.png}
+    \end{column}
+
+    \begin{column}{0.6\textwidth}
+      \small
+      \textbf{\faIcon{map-marker-alt}} Avédji, route limousine - 2 lions, Immeuble Style Tahiti en face du Lycée JOURDAIN. Lomé (TOGO)
+      \vspace{1.5em}
+      
+      \textbf{\faIcon{phone-square-alt}} +228 90 70 46 06 / 90 98 16 32 
+      \vspace{1.5em}
+
+      \textbf{\faIcon{envelope}} contact@ngs-africa.com 
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Organisation interne}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{./img/organigramme (2).png}
+  \end{figure}
+\end{frame}
+
+\section{Le Besoin et Naissance du projet}
+
+\begin{frame}{}
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+    \Huge \textbf{Le Besoin et Naissance du projet}
+  \end{beamercolorbox}
+\end{frame}
+
+\section{Analyse et conception}
+
+\begin{frame}{Diagramme de cas d'utilisation}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{diagram_ngs_stage/cas_utilisation_Module_Authentification.png}
+    \caption{Module Authentification}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Diagrammes de cas d'utilisation}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{diagram_ngs_stage/cas_utilisation_Module_Mediatheque_&_Collection.png}
+    \caption{Module Médiathèque et Collection}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Diagrammes de cas d'utilisation}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{diagram_ngs_stage/cas_utilisation_Module_Gestion_De_Contenus.png}
+    \caption{Module Gestion des contenus}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Diagrammes de cas d'utilisation}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{diagram_ngs_stage/cas_utilisation_Module_Builder.png}
+    \caption{Module Builder}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Diagramme de classe métier}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{diagram_ngs_stage/Module User Diagram Class.png}
+    \caption{Gestion des utilisateurs}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Diagramme de classe métier}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{diagram_ngs_stage/Mediatheque@Parameter Diagram Class.png}
+    \caption{Gestion des médias et des paramètres}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Diagramme de classe métier}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{diagram_ngs_stage/Module Variable Diagram Class.png}
+    \caption{Gestion des variables}
+  \end{figure}
+\end{frame}
+
+
+
+\begin{frame}{Diagramme de classe métier}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{diagram_ngs_stage/Module Gestion Contenu Diagram Class .png}
+    \caption{Gestion des contenus}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Diagramme de classe métier}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{diagram_ngs_stage/Module Builder Diagram Class 2.png}
+    \caption{Le Builder}
+  \end{figure}
+\end{frame}
+
+\section{Démonstration}
+% Diapositive vide ou à remplir pour votre démo en direct
+
+\section{Développement technique}
+
+\begin{frame}{Stack technologique : Backend}
+  \centering
+  \includegraphics[width=0.25\linewidth]{./img/Node.js_logo_2015.svg.png}\hfill
+  \includegraphics[width=0.25\linewidth]{./img/sqlite.jpg}\hfill
+  \includegraphics[width=0.25\linewidth]{./img/typescript.png}
+  
+  \vspace{1cm}
+  \includegraphics[width=0.25\linewidth]{./img/Sharp.png}\hfill
+  \includegraphics[width=0.25\linewidth]{./img/joi.png}\hfill
+  \includegraphics[width=0.25\linewidth]{./img/uml.png}
+\end{frame}
+
+\begin{frame}{Stack technologique : Frontend \& Outils}
+  \centering
+  \includegraphics[width=0.25\linewidth]{./img/zod.png}\hfill
+  \includegraphics[width=0.4\linewidth]{./img/vueJs.png}\hfill
+  \includegraphics[width=0.25\linewidth]{./img/typescript.png}
+  
+  \vspace{1cm}
+  \includegraphics[width=0.25\linewidth]{./img/tailwind.png}\hfill
+  \includegraphics[width=0.25\linewidth]{./img/git.png}\hfill
+  \includegraphics[width=0.25\linewidth]{./img/github.png}
+\end{frame}
+
+\section{Difficultés}
+
+\begin{frame}{Difficultés rencontrées}
+  \begin{alertblock}{\faIcon{exclamation-triangle} Difficultés techniques}
+    \begin{itemize}
+      \item Synchronisation de l'arbre récursif du Builder (Watch Loop).
+      \item Classes CSS dynamiques non générées par le moteur JIT de Tailwind.
+    \end{itemize}
+  \end{alertblock}
+
+  \begin{alertblock}{\faIcon{exclamation-triangle} Difficultés organisationnelles}
+    \begin{itemize}
+      \item Estimation de la durée des tâches sur un projet d'envergure.
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+\section{Compétences acquises}
+
+\begin{frame}{}
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+    \Huge \textbf{Compétences acquises}
+  \end{beamercolorbox}
+\end{frame}
+
+\section{Perspectives d'amélioration}
+
+\begin{frame}{Perspectives d'amélioration}
+  \begin{block}{\faIcon{rocket} Évolutions futures}
+    \begin{itemize}
+      \item Gestion du darkMode avec \textbf{Darkmode tokens}.
+      \item Ajout de templates pour faciliter l'adaptation.
+      \item Rendu côté serveur avec \textbf{Nuxt.js} pour améliorer le SEO.
+      \item Historique \textbf{Undo/Redo} dans le Page Builder.
+      \item Optimisation des performances du moteur de rendu récursif.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{}
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+    \Huge \textbf{Merci pour votre attention !}
+  \end{beamercolorbox}
+\end{frame}
+
+\end{document}
